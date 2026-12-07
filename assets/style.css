@@ -1,0 +1,435 @@
+/* setting */
+:root {
+  --pnuColor: #0275f8;
+  --backgroundColor: #fafafa;
+  --borderColor: #d3d3d3;
+  --textColor: #616161;
+  --fontFamily: 'Pretendard Variable', Pretendard, -apple-system,
+    'Malgun Gothic', Helvetica, sans-serif, AppleGothic;
+}
+
+summary {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: medium;
+  background-color: var(--pnuColor);
+  color: white;
+}
+
+a:visited {
+  text-decoration: none;
+}
+
+/* calendar-container */
+#plato_calendar-container {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  justify-content: start;
+  align-items: stretch;
+  flex-direction: column;
+  font-family: var(--fontFamily);
+}
+
+#prevMonth:hover {
+  background: var(--borderColor);
+  transition: ease-in-out 0.5s;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#nextMonth:hover {
+  background: var(--borderColor);
+  transition: ease-in-out 0.5s;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* calendar */
+.calendar {
+  position: relative;
+  height: fit-content;
+  color: black;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* calendar-header */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px;
+  margin: 10px 0;
+  height: fit-content;
+}
+.calendar-header div {
+  display: flex;
+}
+
+.calendar-header > div:first-child {
+  display: flex;
+  align-items: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.calendar-header > div:first-child > img {
+  padding: 10px;
+}
+
+#thisMonth {
+  width: 160px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.calendar-header-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 범례 아이콘은 눌러서 그 달의 해당 유형만 모아볼 수 있다. */
+.calendar-header-info-icons > div {
+  position: relative;
+  align-items: end;
+  padding: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 아이콘 위에 그 달의 활동 개수를 얹는다. 없는 유형은 :empty로 감춰진다. */
+.plato-calendar-2-legend-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  box-sizing: border-box;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--pnuColor);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 15px;
+  text-align: center;
+}
+
+.plato-calendar-2-legend-count:empty {
+  display: none;
+}
+
+.calendar-header-info-icons > div:hover {
+  background-color: var(--csms-bg-hierarchy-tertiary, #e0e3e5);
+}
+
+.calendar-header-info-icons label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-header-info-icons input[type='checkbox'] {
+  position: absolute;
+  width: 22px;
+  vertical-align: middle;
+  visibility: hidden;
+}
+
+.calendar-header-info-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.calendar-header-info-icons img {
+  width: 20px;
+  height: 20px;
+}
+
+/* calendar-content */
+.calendar-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0;
+  background-color: var(--backgroundColor);
+}
+
+.calendar-content ul {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.calendar-content li {
+  /* 칸 안의 내용이 넘쳐도 칸 너비를 밀어내지 않도록 한다. */
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+}
+
+.calendar-content-weekdays {
+  height: 40px;
+  background: var(--pnuColor);
+}
+
+.calendar-content-weekdays li {
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 20px;
+  border-right: 1px solid white;
+  padding: 10px 6px;
+  color: white;
+  font-size: 13px;
+}
+
+.calendar-content-week li {
+  display: flex;
+  justify-content: space-between;
+  align-content: end;
+  gap: 4px;
+  height: 96px;
+}
+
+.calendar-content-week > li:first-child > span:first-child {
+  color: red;
+}
+
+.calendar-content-week > li:last-child > span:first-child {
+  color: blue;
+}
+
+.calendar-content-week li > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 2px 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-content-week li > div > div:hover {
+  cursor: pointer;
+}
+
+.calendar-content-week-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: var(--textColor);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.calendar-content-week-icon > img {
+  width: 16px;
+  height: 16px;
+}
+
+/* 완료된 활동은 아이콘 고유 색을 죽인다. */
+.done-assignment {
+  opacity: 0.45;
+}
+
+.done-assignment > img {
+  filter: grayscale(1);
+}
+
+/* Modal */
+#plato-calendar-2-modal {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  align-self: center;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 5;
+}
+
+/* 헤더는 고정하고 목록만 스크롤되도록 세로 flex로 나눈다. */
+.plato-calendar-2-modal-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 50%;
+  max-width: 500px;
+  max-height: 70%;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 16px;
+  background-color: var(--csms-bg-hierarchy-primary, #fcfcfc) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.plato-calendar-2-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  /* 목록이 헤더 밑으로 지나가므로 nav의 .bar와 같은 색으로 경계를 준다. */
+  margin-bottom: 4px;
+  padding: 8px 8px 8px 10px;
+  border-bottom: 1px solid var(--csms-bo-hierarchy-secondary, #e0e3e5);
+}
+
+.plato-calendar-2-modal-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--csms-tx-hierarchy-primary, #161819);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.plato-calendar-2-modal-close {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.plato-calendar-2-modal-close:hover {
+  background-color: var(--csms-bg-hierarchy-tertiary, #e0e3e5);
+}
+
+.plato-calendar-2-modal-close img {
+  width: 20px;
+  height: 20px;
+}
+
+.plato-calendar-2-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* flex 자식의 기본 min-height 때문에 목록이 줄지 않는 것을 막는다. */
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plato-calendar-2-modal-list::-webkit-scrollbar {
+  display: none;
+}
+
+.plato-calendar-2-modal-empty {
+  padding: 24px 10px;
+  color: var(--csms-tx-hierarchy-tertiary, #575e64);
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+}
+
+/* 사이드 nav의 학교 서비스 하위 항목(.csms-service-menu)과 같은 결의 행 카드 */
+.plato-calendar-2-service-menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: transparent;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: -0.07px;
+}
+
+.plato-calendar-2-service-menu:hover {
+  background-color: var(--csms-bg-hierarchy-tertiary, #e0e3e5);
+}
+
+.plato-calendar-2-service-menu:focus {
+  background-color: var(--csms-bg-neutral-w1p, rgba(0, 0, 0, 0.01));
+  box-shadow: inset 0 0 0 2px
+    var(--csms-bg-semantic-info-30p, rgba(17, 129, 249, 0.3));
+}
+
+.plato-calendar-2-service-menu-bullet {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.plato-calendar-2-service-menu-bullet img {
+  width: 20px;
+  height: 20px;
+}
+
+.plato-calendar-2-service-menu-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.plato-calendar-2-service-menu-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--csms-tx-hierarchy-secondary, #2c2f32) !important;
+}
+
+.plato-calendar-2-service-menu-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--csms-tx-hierarchy-tertiary, #575e64) !important;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* 외부 링크 아이콘은 nav와 동일하게 hover/focus에서만 드러낸다. */
+.plato-calendar-2-service-menu-external {
+  display: none;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 4px;
+}
+
+.plato-calendar-2-service-menu-external img {
+  width: 20px;
+  height: 20px;
+}
+
+.plato-calendar-2-service-menu:hover .plato-calendar-2-service-menu-external,
+.plato-calendar-2-service-menu:focus .plato-calendar-2-service-menu-external {
+  display: flex;
+}
+
+/* 완료된 활동은 캘린더 칸과 같은 방식으로 죽인다. */
+.plato-calendar-2-done-modal-card .plato-calendar-2-service-menu-bullet img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.plato-calendar-2-done-modal-card .plato-calendar-2-service-menu-title {
+  color: var(--csms-tx-hierarchy-tertiary, #575e64) !important;
+  text-decoration: line-through;
+}

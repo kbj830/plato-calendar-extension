@@ -1,0 +1,135 @@
+{
+  "content_scripts": [
+    {
+      "js": [
+        "task-title.js",
+        "sources.js",
+        "external-sync.js"
+      ],
+      "matches": [
+        "https://plato.pusan.ac.kr/*"
+      ]
+    },
+    {
+      "js": [
+        "task-title.js",
+        "sources.js",
+        "collect.js"
+      ],
+      "matches": [
+        "https://emerald.pusan.ac.kr/ds2026/submission_list*",
+        "https://practice.leafmill.com/course/view.php*"
+      ]
+    },
+    {
+      "js": [
+        "login/navigation.js",
+        "login/notice-early.js"
+      ],
+      "matches": [
+        "https://plato.pusan.ac.kr/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "all_frames": true,
+      "css": [
+        "login/calendar.css"
+      ],
+      "js": [
+        "task-title.js",
+        "login/calendar-time.js",
+        "login/notice.js",
+        "login/content.js"
+      ],
+      "matches": [
+        "https://plato.pusan.ac.kr/*",
+        "https://dev-plato.pusan.ac.kr/*",
+        "https://dev-plato.ac.kr/*",
+        "https://login.pusan.ac.kr/*",
+        "https://onestop.pusan.ac.kr/*",
+        "https://www.bbits.ac.kr/*",
+        "https://lms.bbits.ac.kr/*"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "js": [
+        "login/event.js"
+      ],
+      "matches": [
+        "https://login.pusan.ac.kr/*",
+        "https://onestop.pusan.ac.kr/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://emerald.pusan.ac.kr/ds2026/*",
+        "https://practice.leafmill.com/login/*"
+      ],
+      "js": [
+        "login/external-login.js"
+      ]
+    }
+  ],
+  "description": "PLATO·Emerald·Moodle 과제 달력과 부산대학교 사이트별 자동 로그인",
+  "icons": {
+    "128": "assets/img/icon-128.png",
+    "16": "assets/img/icon-16.png",
+    "32": "assets/img/icon-32.png",
+    "48": "assets/img/icon-48.png"
+  },
+  "manifest_version": 3,
+  "name": "PLATO Calendar Plus",
+  "permissions": [
+    "storage",
+    "webNavigation"
+  ],
+  "version": "2.4.14",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://plato.pusan.ac.kr/*"
+      ],
+      "resources": [
+        "assets/img/down.png",
+        "assets/img/up.png",
+        "assets/img/left.png",
+        "assets/img/right.png",
+        "assets/img-v2/*.svg",
+        "assets/calendar.html",
+        "assets/modal.html",
+        "assets/style.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "플라토 캘린더 설정",
+    "default_icon": {
+      "128": "assets/img/icon-128.png",
+      "16": "assets/img/icon-16.png",
+      "32": "assets/img/icon-32.png",
+      "48": "assets/img/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://plato.pusan.ac.kr/*",
+    "https://dev-plato.pusan.ac.kr/*",
+    "https://dev-plato.ac.kr/*",
+    "https://login.pusan.ac.kr/*",
+    "https://onestop.pusan.ac.kr/*",
+    "https://www.bbits.ac.kr/*",
+    "https://lms.bbits.ac.kr/*",
+    "https://emerald.pusan.ac.kr/*",
+    "https://practice.leafmill.com/*"
+  ],
+  "options_ui": {
+    "page": "settings/index.html",
+    "open_in_tab": true
+  }
+}
